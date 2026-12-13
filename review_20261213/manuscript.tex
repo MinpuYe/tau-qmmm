@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\newcommand{\pg}{P$_\gamma$}
+\newcommand{\og}{O$_\gamma$}
+\newcommand{\ob}{O3$_\beta$}
+\newcommand{\oo}{O1$_\gamma$}
+\newcommand{\kcal}{kcal mol$^{-1}$}
+\newcommand{\gsk}{GSK3$\beta$}
+\newcommand{\pic}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=#2\linewidth]{F#1}\caption{#3}\end{figure}}
+\title{\textbf{Phosphoryl alignment and proton orientation diverge along a constrained scan of Tau Ser396 in a model of GSK3$\beta$}}
+\author{Minpu Ye \quad Yan Lu\\[3pt]\small School of Physics and Optoelectronic Engineering, Hainan University, Haikou, China}
+\date{\small Author review draft, 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The approach of a substrate oxygen to ATP can produce a nearly linear phosphoryl-transfer geometry. Does the substrate proton simultaneously align with a phosphate oxygen? We examined 26 constrained geometries of an unprimed Tau peptide bound to glycogen synthase kinase 3$\beta$. Between scan points 10 and 23, the Ser396 \og--\pg--\ob{} angle opened from 138.6$^\circ$ to 177.0$^\circ$, while the \og--H--\oo{} angle fell from 172.0$^\circ$ to 87.7$^\circ$. At point 23 the hydroxyl hydrogen lay closer to the Ser396 backbone carbonyl oxygen (1.63 \AA) than to \oo{} (2.27 \AA). In the next sampled geometry its nearest oxygen was \oo{} (1.02 \AA). Embedded electronic single points likewise showed a change in the dominant reported O--H bond order across this interval. Correcting five boundary hydrogen directions changed the electronic energy rise to point 23 by 16.12 \kcal{} without changing the real-atom coordinates. The two angular coordinates thus describe distinct aspects of this modeled approach. The sampled structures bracket a change in proton location but leave the route between them unresolved.
+\end{abstract}
+\noindent\textbf{Keywords} Tau Ser396, GSK3$\beta$, phosphoryl transfer, proton orientation, electrostatic embedding
+\section{Introduction}
+GSK3$\beta$ phosphorylates sites in the C-terminal region of Tau, including Ser396 \cite{chakraborty2024}. Tau priming influences the response to kinase regulation \cite{hajjar}. Substrate recognition and chemical geometry pose different questions. For example, in a GSK3$\beta$ complex with $\beta$-catenin, a phosphomimetic substitution preserved the crystallographic binding arrangement while strongly reducing reactivity \cite{enos}. This distinction motivates an explicit comparison of local geometric descriptors in a Tau model.
+
+Prior calculations on GSK3$\beta$ examined how metal substitution affects catalysis \cite{reilley2021}. In Abl1, competing proton acceptors and magnesium stoichiometries were evaluated using free-energy calculations \cite{bjelic2025}. Here we ask a narrower question. As the Ser396 oxygen approaches the terminal phosphorus in one modeled complex, does the geometry that favors in-line attack also orient its hydrogen toward the phosphate? We compare the two angles at identical scan indices, locate the hydrogen relative to neighboring oxygens and assess how the electronic profile depends on the construction of the quantum boundary.
+\section{Model and analysis}
+\subsection{Starting structure and coordinate sequence}
+The kinase model was derived from PDB 1PYX with the nucleotide analogue converted to ATP \cite{bertrand2003}. The unprimed peptide VYKSPVVSG (Tau 393--401) was positioned using the substrate geometry of the CDK2 complex 1QMZ \cite{brown1999}. Chain D residue 4 corresponds to Ser396. The archived preparation protocol specifies CHARMM36, TIP3P water and 0.15 M NaCl with restrained equilibration and a 5 ns unrestrained segment in OpenMM \cite{huang2013,jorgensen1983,eastman2024}. A single configuration was used. Removing water and bulk ions left 5708 atoms including two Mg$^{2+}$ ions (Fig.~1). This choice removes water ligands and potential water-mediated proton contacts.
+\pic{1}{1}{Modeled GSK3$\beta$--Tau complex. (a) Initial structure with the peptide in gold and the kinase lobes in teal and grey. (b) Product-like endpoint. The labels PG, O1G and O3B denote \pg, \oo{} and \ob. The two views show points 0 and 25, respectively. The initial label denotes the start of the scan. The endpoint hydrogen label identifies the tracked H by its final position.}
+
+The archived MACE-MPA-0 scan used ASE and a harmonic restraint on $r=d($\og, \pg$)$ \cite{batatia2022,larsen2017}. The 26 targets decreased from 5.00 to 1.60 \AA{} in 0.136 \AA{} steps with a force constant of 1000 eV \AA$^{-2}$. Points 4, 14 and 16 reached the optimization step limit in the scan record. We retained them to display the entire sequence. We use this potential as a structure generator. Its accuracy for the chemistry of this enzyme site has not been established. The imposed coordinate orders configurations and supplies no time scale. No subsequent QM/MM geometry optimization enters this analysis.
+
+\subsection{Electronic embedding and boundary definition}
+ORCA 6.1.1 single points used the input specification \texttt{wB97X-D3BJ} with 6-31+G(d,p), TightSCF and DefGrid2 \cite{orca6}. The neutral singlet quantum cluster (274 electrons, 685 basis functions) contained 50 real atoms from ATP triphosphate including O5$'$, two Mg$^{2+}$ ions and the side chains of Ser396, Lys85, Asp200 and Asn186, plus five link hydrogens. Each configuration supplied 5658 embedding charges totaling $+8.90\,e$. The point-charge distribution varies with the configuration. The real atoms and embedding charges were matched between boundary constructions at each index. Asp181 and the Ser396 backbone carbonyl were represented by fixed charges.
+\pic{2}{.92}{Boundary construction. Indices refer to zero-based ORCA input positions. The link hydrogen lies on the ray from the retained QM atom toward its MM partner. The length is measured from the anchor.}
+
+For each anchor $\mathbf a$ and partner $\mathbf b$, the link position was $\mathbf a+\ell(\mathbf b-\mathbf a)/|\mathbf b-\mathbf a|$ (Fig.~2). An earlier construction reversed this vector. We used the reversed series only to quantify orientation sensitivity at fixed real-atom coordinates and matched embedding charges. We computed $\Delta E_i=(E_i-E_0)\times627.509474$ in \kcal{} from ORCA energies in hartree, separately for each construction. These values describe embedded cluster energies with neither the full classical environment energy nor thermal averaging.
+
+\subsection{Geometric and electronic observables}
+Indices 30, 37, 48, 31 and 49 identify \pg, \ob, \og, \oo{} and the tracked H. We measured the attack angle at \pg{} and the proton angle at H. Mg1 and Mg2 correspond to indices 43 and 44. We matched the backbone O to chain D residue 4, atom O, and verified its $-0.51\,e$ charge at all 26 positions. We compared Mulliken populations and Mayer indices from the same converged electronic solutions. ORCA printed pair indices above 0.100000. Unreported values remain missing.
+\section{Results and discussion}
+\subsection{Approach and electronic energy}
+The shortest sampled \pg--\og{} separation was 1.600 \AA{} at point 25. The leaving-group distance \pg--\ob{} changed little through point 13 (1.662 \AA), then increased to 2.434 \AA{} at point 23 and 2.795 \AA{} at point 25. The corrected embedded energy reached its minimum at point 10 and its maximum at point 23 (Fig.~3). The difference was 45.88 \kcal{} from the sampled minimum and 42.24 \kcal{} from point 0. The fall of 28.74 \kcal{} between points 23 and 24 coincided with changes in several coordinates (Table~1). The discrete scan supplies no stationary-point test or thermodynamic barrier.
+\pic{3}{.91}{Corrected embedded single points (a) and the approaching and departing oxygen distances (b). In this and subsequent line plots the shaded interval separates points 23 and 24. Lines guide the eye across discrete structures.}
+\begin{table}[!htbp]\centering
+\caption{Selected geometries and corrected embedded energies. Distances are in \AA, angles in degrees and energy differences in \kcal{} relative to point 0.}
+\small\begin{tabular}{lrrrrr}\toprule
+Point &0&10&23&24&25\\\midrule
+\pg--\og &$5.000$&$3.640$&$1.872$&$1.735$&$1.600$\\
+\pg--\ob &$1.660$&$1.658$&$2.434$&$2.782$&$2.795$\\
+\og--H &$0.975$&$0.998$&$1.046$&$2.377$&$2.362$\\
+H--\oo &$2.955$&$1.610$&$2.273$&$1.023$&$1.016$\\
+\og--\pg--\ob &$138.2$&$138.6$&$177.0$&$179.3$&$178.2$\\
+\og--H--\oo &$160.2$&$172.0$&$87.7$&$86.3$&$84.0$\\
+$\Delta E$ &$0.00$&$-3.64$&$42.24$&$13.50$&$12.07$\\\bottomrule
+\end{tabular}\end{table}
+\subsection{The two alignments diverge}
+At point 10 the \og--H--\oo{} arrangement was nearly linear, although the attack angle was only 138.6$^\circ$. By point 23 the attack angle had opened by 38.5$^\circ$ while the proton angle had closed by 84.3$^\circ$. Both Mg--\ob{} distances shortened overall, from 3.36 and 3.20 \AA{} to 2.08 and 2.16 \AA{} (Fig.~4). These contacts describe the changing position of the leaving oxygen in the water-depleted model.
+
+The nearest noncovalent oxygen contact of the hydroxyl H at point 23 was the Ser396 backbone carbonyl. The \og--H--O$_{\mathrm{backbone}}$ angle was 151.5$^\circ$. At point 24 the short covalent contact instead involved \oo{}, and the \oo--H--O$_{\mathrm{backbone}}$ angle was 169.1$^\circ$. The carbonyl contact persisted across the change in hydrogen position. Its fixed-charge representation precludes testing carbonyl protonation. The discrete structures also leave open how the hydrogen reorients between these configurations.
+\pic{4}{.87}{Metal contacts (a), hydrogen contacts (b) and angular descriptors (c). Backbone O is the Ser396 carbonyl oxygen. In panel c, H remains the angle vertex after the closest oxygen switches, so the last two values describe geometry with a different donor assignment.}
+\subsection{Sensitivity of the electronic interpretation}
+Correcting the five cap directions increased the relative energy at point 23 from 26.12 to 42.24 \kcal{} and shifted the sampled minimum from point 8 to point 10 (Fig.~5). At point 13 the change had the opposite sign, from $+2.85$ to $-1.09$ \kcal. The correction therefore changes the shape of the profile. The common maximum index alone would conceal this sensitivity. Reversing a cap is a construction error, so the comparison provides no estimate of statistical uncertainty.
+\pic{5}{.88}{Boundary diagnostic. Panel a compares matched corrected and reversed-cap series. Panel b subtracts the reversed relative energy from the corrected relative energy at each point. Only corrected inputs contribute to the reported electronic descriptors.}
+
+At point 23 the Mayer indices for \pg--\ob{} and \pg--\og{} were 0.1604 and 0.1194, respectively. The \og--H index was 0.7363. In the following two structures the \oo--H indices were 0.7115 and 0.7214. These changes agree with the distance assignments in Fig.~6. The O3B Mulliken charge became less negative by $0.246\,e$ from point 0 to point 25, while O1G changed by $+0.116\,e$ (Figs.~S1 and S2). Both descriptors come from the same wavefunctions. Neither resolves the unsampled proton trajectory.
+\pic{6}{1}{Four distances at eight selected indices. Orange bars mark the two structures with H closest to \oo. The horizontal spacing is categorical. The indices correspond to selected configurations of one scan.}
+\subsection{Implications for interpreting a kinase scan}
+The opposing changes in the two angles explain why an in-line snapshot alone is insufficient to assign a phosphate-directed proton pathway. A change of the nearest oxygen is compatible with more than one intervening geometry. The Ser396 backbone contact could also depend on the fixed electrostatic representation. A comparison of alternative bases would also require reactive descriptions of those bases, as illustrated by the distinct pathway question addressed for Abl1 \cite{bjelic2025}. Our unprimed, single-pose sequence addresses local alignment. It does not distinguish native pathway preference, priming effects or the catalytic contribution of either metal.
+\clearpage
+\section{Conclusions}
+In this Ser396 model, improving phosphoryl alignment coincided with loss of proton alignment toward O1G over the interval from point 10 to point 23. The backbone carbonyl remained close to H across a subsequent switch in its nearest oxygen. The two angular descriptors and the identity of the nearest oxygen therefore convey complementary information that a phosphorus--oxygen distance alone misses.
+\section*{Data availability}
+The accompanying source tables contain the 26 structures' geometric and electronic descriptors, the matched boundary comparison and the backbone contact analysis. The plotting script records the units, atom mapping and handling of missing bond indices.
+\section*{Author contributions and disclosures}
+M.Y. carried out calculations and drafted the manuscript. Y.L. supervised the study and revised the manuscript. The authors declare no competing financial interest.
+\section*{Acknowledgments}
+Computations used the Beilong SuperCloud platform in Jilin, China.
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\clearpage
+\section*{Supporting information}
+\setcounter{figure}{0}\renewcommand{\thefigure}{S\arabic{figure}}
+\pic{S1}{.9}{Mulliken charges from corrected single points. PG, H, O3B, OG and O1G denote \pg, the tracked hydrogen, \ob, \og{} and \oo. The three panels have separate vertical scales.}
+\pic{S2}{.9}{Mayer indices for the two P--O pairs (a) and two O--H pairs (b). Gaps indicate values absent from the printed list above 0.10. No zeros were imputed.}
+\end{document}
