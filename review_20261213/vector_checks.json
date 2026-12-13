@@ -1,0 +1,76 @@
+{
+  "fig3 old_relative_kcal": [
+    26,
+    0.005624489891625117
+  ],
+  "fig3 d_PG_O3B_A": [
+    26,
+    0.000509806778727917
+  ],
+  "geometry d_PG_O3B": [
+    26,
+    9.929780420137035e-08
+  ],
+  "geometry d_Mg1_O3B": [
+    26,
+    1.3048961688966187e-07
+  ],
+  "geometry d_Mg2_O3B": [
+    26,
+    1.324331968532988e-07
+  ],
+  "geometry d_OG_H": [
+    26,
+    1.8942333768201536e-07
+  ],
+  "geometry d_H_O1G": [
+    26,
+    2.2920629927369873e-07
+  ],
+  "geometry angle_OG_H_O1G": [
+    26,
+    1.2685951332969125e-05
+  ],
+  "geometry angle_OG_PG_O3B": [
+    26,
+    1.1852750361640574e-05
+  ],
+  "figS1 old_q_PG": [
+    26,
+    5.3246334339895895e-05
+  ],
+  "figS1 old_q_H": [
+    26,
+    4.7778249193719535e-05
+  ],
+  "figS1 old_q_O3B": [
+    26,
+    4.7464665444030274e-05
+  ],
+  "figS1 old_q_OG": [
+    26,
+    5.7244303347414593e-05
+  ],
+  "figS1 old_q_O1G": [
+    26,
+    5.467078241339074e-05
+  ],
+  "figS2 old_BO_PG_O3B": [
+    26,
+    9.570888111642972e-05
+  ],
+  "figS2 old_BO_PG_OG": [
+    11,
+    2.3704244234146188e-08
+  ],
+  "figS2 old_BO_OG_H": [
+    24,
+    9.468659267763968e-08
+  ],
+  "figS2 old_BO_O1G_H": [
+    9,
+    1.299699577406166e-07
+  ],
+  "fig5": "6 historical bar labels matched at 0.1 kcal/mol precision",
+  "note": "Path tests use fitted vertical scale and offset. They check profile shape/order only, independently of axis labels. Missing ORCA pairs omitted."
+}
