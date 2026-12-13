@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ser396 · 投稿前逐图审查</title>
+<style>body{max-width:1040px;margin:auto;padding:4vw;background:#faf9fe;color:#242136;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}h1,h2{color:#402a75;line-height:1.4}h2{margin-top:2em;border-bottom:2px solid #dad3ef}a{color:#5035a1}table{border-collapse:collapse;width:100%;font-size:14px;background:white}td,th{padding:11px;border:1px solid #dfd9eb;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eae4f8}p,li{max-width:88ch}aside{border-left:5px solid #6752aa;padding:14px;background:#eeeafb}small{color:#62587b}tr{break-inside:avoid}summary{cursor:pointer}img{max-width:100%}@media print{body{font-size:11pt}table{font-size:9pt}h2{break-after:avoid}}</style>
+<small>GSK3β · Tau Ser396　｜　2026-12-13　｜　作者内部审阅</small>
+<h1>进攻方向趋于共线时，羟基氢指向哪里？</h1>
+<p><a href="manuscript.pdf">英文修订稿</a> · <a href="manuscript.tex">LaTeX</a> · <a href="independent_point_audit.csv">26 点新旧数据</a> · <a href="geometry_audit.csv">几何</a> · <a href="carbonyl.csv">主链氧复核</a> · <a href="vector_checks.json">历史曲线检查</a> · <a href="changes.diff">全文差异</a></p>
+<aside><b>建议先给导师看，暂缓直投。</b> 现有数据能回答单一未预磷酸化模型中两种几何对齐是否同步。不能由此选定天然酶反应路径、一般碱、协同或分步机制，也不能给出活化自由能。三点 QM/MM 约束弛豫由作者确认尚未运行。没有据此写入任何收敛、能量或机制结论。</aside>
+<h2>主张、证据和最小修改</h2>
+<p>在 26 个 MACE-MPA-0 约束构型上，把 Oγ–Pγ–O3β 和 Oγ–H–O1γ 分开。pt10 到 pt23，进攻角从 138.6° 增至 177.0°，质子角从 172.0° 降至 87.7°。两个角的顶点不同。pt10 是修正电子能最低采样点，pt23 是最高采样点，端点按这一标准选择，全序列见图 4。两者之间的变化不能外推成全程单调或时间先后。</p>
+<p>pt23 的 H 距 Ser396 主链 O 为 1.629 Å，Oγ–H–O 为 151.5°，H 至 O1γ 为 2.273 Å。pt24 的 O1γ–H 为 1.023 Å，O1γ–H–主链 O 为 169.1°。近邻关系和 Mayer 键级支持氢位置改变。相邻帧间没有连续质子轨迹，主链 O 是 −0.51 e 固定点电荷，无法模拟其成键。不能画主链夺氢或质子接力箭头。间隔只有一个采样步，能差骤降 28.74 kcal/mol 也可能含构象换支，不能分摊给质子运动。</p>
+<p>论证到这里闭合。几何来自同一条受限序列，Mulliken 和 Mayer 来自相同波函数，不能当独立重复。三点弛豫只在问“改变势能面后关键几何是否保持”时提供新证据。原定 00/23/25 不含断点另一侧的 24，不能检验 23→24 的连续性。当前主张不要求追加整条扫描、24 个方法对照、长 MD 或突变实验。若只讨论几何，先把原始构型来源查清的价值更高。</p>
+<h2>逐图与表格审查</h2>
+<p>范围为 12 月 4 日作者稿的六张主图、S1、S2、表 1 和表 S1。历史图库的替代稿、其他课题线、网站所有装饰图不在本轮范围内。逐图目视核对，并对可解析 PDF 作纵坐标线性拟合检查形状和顺序。拟合不能单独验证轴零点、单位或色标。下表同时按原始文件复算。</p>
+<table><tr><th>位置</th><th>证据与原稿问题</th><th>修订及余项</th></tr>
+<tr><td>图 1</td><td>链 D 1–9 为 VYKSPVVSG，D4 是 Ser396。两端 5.0004、1.6001 Å 和原图一致。序号指模型和全长 Tau 两套编号。</td><td>保留原图，图注说明起点及产物样几何。原图 transferred H 指终态位置。小字与单个指向线需结合三维源场景终审，不能仅凭平面截图确认所有箭头。</td></tr>
+<tr><td>图 2</td><td>旧图使用游离氨基酸及带多个 OH 的 ATP 示意，容易被当作实际质子化态。输入为 50 个真实原子加 5 个 link H，电荷 0，单重态。</td><td>改为边界索引图。逐点验 130 根向量，由 QM 锚点朝 MM 伙伴，O–H 0.96、C–H 1.09 Å。索引从 0 起，H49 是跟踪氢，50–54 是封端。</td></tr>
+<tr><td>图 3</td><td>旧两条曲线各 26 点，可追溯旧计算。旧图 a 标 +26.1，b 色条最高标注 25。将原旧图的坐标投影当二维能面会高估证据。</td><td>重绘相对 pt00 的修正嵌入电子能和两条 P–O 距离。最高 pt23 +42.24，最低 pt10 −3.64，二者差 45.88，pt25 +12.07 kcal/mol。禁止用作 ΔG‡。</td></tr>
+<tr><td>图 4</td><td>原 7 条几何曲线各 26 点，与重测形状一致。pt23 双 Mg–O3β 为 2.082、2.163 Å。去水后近邻氧数受截断半径影响，不能证明金属因果稳定。</td><td>P–O 移图 3。补入主链羰基接触。质子角在 pt24 后供体变更，保持相同原子顺序只为比较。图注已解释。</td></tr>
+<tr><td>图 5</td><td>旧 B3LYP 柱值 0.0、−0.6、4.1、4.5、5.0、5.7 是各自扣除 pt00 后的相对能差。旧式子漏写参考校正。旧横轴 pt24 写 1.734，实际 1.734793，三位应为 1.735 Å。</td><td>24 个旧对照全为旧封端，不能支撑修正计算的泛函稳健性。新图比较同构型同点电荷的两种封端，pt23 相差 +16.12，pt13 相差 −3.94 kcal/mol。错误输入只作诊断，不作合理模型误差范围。</td></tr>
+<tr><td>图 6</td><td>旧 0/8/13/18/22/23/24/25 的能量标签失效，旧图 apparent barrier 与轨迹箭头过强。pt24 的 1.73479 Å 两位小数是 1.73，原图注 1.74。</td><td>保留八个采样点，改成四组可追溯距离柱图，移除过程箭头与旧能量。图 6 是选择性数值摘要，与图 3/4 同源，不另计证据。导师若偏好原分子图，需要重新出无旧标签的场景。</td></tr>
+<tr><td>S1</td><td>原 5 条曲线均 26 点。O3β 端点差从 +0.2581 变 +0.2460 e，Oγ −0.1591 e，O1γ +0.1163 e。不能称 O1γ 不变。</td><td>分开纵轴，注明 Mulliken 电荷类型与单位。变化限于该布居方案，不能等同形式氧化态或稳定能。</td></tr>
+<tr><td>S2</td><td>原有可读 26、11、24、9 个键级。pt23 离去及进攻 P–O 由 0.1957/0.2005 变成 0.1604/0.1194。pt24/25 的 O1γ–H 为 0.7115/0.7214。</td><td>ORCA 输出阈值严格大于 0.10。无记录留空，禁止填 0 或跨缺口连线。不能用两个小键级判定解离机制。</td></tr>
+<tr><td>表 1、表 S1</td><td>表 1 沿用旧电子能。表 S1 的四组各六点经旧输出重取，均使用反向封端。另有旧的局部 Hessian 不能为修正体系的驻点背书。</td><td>表 1 由新数表直接生成，增加 pt10、24 与两类角度。表 S1 退出投稿稿，保留<a href="sensitivity_reaudit.csv">24 行历史对照</a>。不引用历史 Hessian 的频率。</td></tr></table>
+<h2>防御性语句及实际改法</h2>
+<p>行号对应 manuscript_revised.tex。下列英文为原稿片段，改写可在新稿对应小节和全文差异中查验。科学上必要的限制留在方法和讨论。</p>
+<table><tr><th>行号与原话</th><th>问题与新稿处理</th></tr>
+<tr><td>43　Mechanism of GSK3β-Catalyzed…</td><td>标题超出证据。改为两种对齐在受限扫描中的分离，摘要同时给数字及断点。</td></tr>
+<tr><td>72　retained for author review pending corrected-data reconciliation</td><td>历史编辑状态已过期。摘要给出同一构型下的 16.12 kcal/mol 差值。</td></tr>
+<tr><td>96　the coordination and stabilizing effects</td><td>把结构接触先写成稳定作用。改成两条 Mg–O3β 实测距离，撤下因果动词。</td></tr>
+<tr><td>142　to preserve the original manuscript framework</td><td>保留排版不是科学理由。旧曲线仅在图 5 回答封端方向是否改变相对能曲线。</td></tr>
+<tr><td>151　It cannot establish the absence of an alternative intermediate</td><td>改为指出缺口所在的相邻采样点。文中仅解释中间几何未解析。</td></tr>
+<tr><td>193　acts as a persistent cationic anchor</td><td>没有残基能量分解，删除稳定机制推论。Lys85 留在 QM 定义中。</td></tr>
+<tr><td>211　apparent barrier throughout this work</td><td>改为相对明确参考点的 embedded electronic energy rise，撤下无对应新 Hessian 的论证。</td></tr>
+<tr><td>231　do not establish an inhibitor-design principle</td><td>研究问题没有涉及药物设计，整段删除。</td></tr>
+<tr><td>235、238　Their roles should remain explicit… / Additional experiments… remain paused</td><td>移除写作指令和补实验清单。保留单构象、无显式水、固定电荷和模型适用域，分别说明对解释的影响。</td></tr></table>
+<h2>近三年代表性对照</h2>
+<p>检索窗口为 2023-12-13 至 2026-12-13，按可查发表日期筛选。检索 PubMed、PMC、ACS、RSC、ScienceDirect 与出版社网页。关键词包括 GSK3β tau Ser396 priming、protein kinase phosphoryl transfer QM/MM、Abl1 magnesium、QM/MM embedding boundary 及期刊名。保留与底物、反应几何、替代通路或建模假设直接相关的研究。以下为定向代表性检索，未穷尽数据库。更早的晶体、方法及 Reilley 2021 只作背景。</p>
+<ul>
+<li><a href="https://doi.org/10.1073/pnas.2414176121">Chakraborty 等，PNAS 2024</a>，GSK3β phosphorylation catalyzes the aggregation of tau into Alzheimer's disease-like filaments。读本地全文。全长 Tau 的位点检测与聚集实验提供生物背景，不能验证本模型中的质子路线。S396 峰重叠，避免把推估占有率当精确观测。</li>
+<li><a href="https://doi.org/10.1021/acs.biochem.4c00095">El Hajjar 等，Biochemistry 2024</a>，Regulation of Glycogen Synthase Kinase-3β by Phosphorylation and O-β-Linked N-Acetylglucosaminylation。摘要。比较 primed/unprimed Tau 对调控的响应，说明本稿必须交代未预磷酸化背景。无须为描述一个模型增加第二种底物。</li>
+<li><a href="https://doi.org/10.1126/scisignal.ado0881">Enos 等，Science Signaling 2024</a>，Structural and functional effects of phosphopriming and scaffolding in the kinase GSK-3β。摘要及 PMC 正文片段。β-catenin 的磷酸模拟与真实预磷酸化构象相近、反应速率差约千倍。支持将几何与速率区分，不向 Tau 移植倍数。</li>
+<li><a href="https://doi.org/10.1021/acs.biochem.4c00838">Bjelic 等，Biochemistry 2025</a>，Unveiling the Catalytic Mechanism of Abl1 Kinase。PMC 正文。EVB/MD 自由能比较不同受体、ATP 构象和金属数，服务于路径优选。只在作相同强度主张时需要相匹配的比较。</li>
+<li><a href="https://doi.org/10.1039/D6CP00558F">Wang 等，PCCP 2026</a>，Molecular mechanisms of T221 phosphorylation in modulating SIK3 kinase function and ATP binding。摘要。用 MD 和 QM/MM 牵引比较活化状态，回答远程调控。单条 Ser396 扫描无此比较目标。</li>
+<li><a href="https://doi.org/10.1016/j.jmgm.2025.109081">Protein-based QM-CGMM，JMGM 2025</a>。出版社摘要。同刊方法对照，使用 chorismate mutase 和增强采样检验粗粒化嵌入下的平均力势。该工作的验证强度对应新方法主张，本稿没有提出新算法。</li></ul>
+<h2>期刊和投稿判断</h2>
+<p>以下中科院分区为 2025 年升级版大类，JCR 为 2025 指标年指定学科。来自公开二次汇总，未经机构版 JCR 或分区表原库核准。不同学科不能混用，2026 新锐分区另计。</p>
+<p><b>优先评估 Journal of Molecular Graphics and Modelling</b>，中科院生物学 4 区，JCR 数学与计算生物学 Q2，生化与分子生物学 Q3。<a href="https://shop.elsevier.com/journals/journal-of-molecular-graphics-and-modelling/1093-3263">官方范围</a> · <a href="https://www.sci365.cn/journals/journal-of-molecular-graphics-modelling-10933263/">JCR 汇总</a> · <a href="https://m.ais.cn/journal/database/4838">中科院汇总</a>。期刊明确要求超出常规应用的科学见解。优先呈现角度分离与主链接触，封端纠错只作质量诊断。单模型观察的普遍意义仍可能不足。</p>
+<p><b>有条件备选 Journal of Molecular Modeling</b>，中科院化学 4 区，JCR 生物物理 Q2，生化与分子生物学 Q3。<a href="https://link.springer.com/journal/894/aims-and-scope">官方范围</a> · <a href="https://www.ablesci.com/journal/detail?id=52kmxD">分区汇总</a>。生物反应机制栏目要求考虑蛋白柔性，生物聚合物 MD 类另有时长和重复要求；不能把 MD 类要求直接套给本稿。单构象限制使它不宜作保底。</p>
+<p><a href="https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-types">Elsevier 通用图件要求</a>中组合位图通常需 500 dpi，线图 1000 dpi，半色调 300 dpi。本稿图 1 宽 4860 px，按 162 mm 排版约 762 dpi。其他七图为 PDF 矢量图，分图标签及单位可核。印刷尺寸小字、投稿系统分文件格式、图 1 引线和署名信息仍需终审。图 2 属边界索引示意，编辑亦可能偏好表格。未认证完全符合某一期刊所有技术细项。</p>
+<h2>审查记录与剩余限制</h2>
+<p>核验作业 408886 的归档 SHA-256、新旧各 26 份主输出、24 份旧对照、130 根封端向量和 130 项回执文件哈希。26 个新点均正常终止，SCF 14–17 轮。日志含小轨道间隙等警告，正常终止不能代替波函数稳定性验证。点电荷随构型而变，电子能未加完整 MM 项。机器学习势在该位点未获得独立验证。请先核对原始 MD 选帧、MACE 扫描日志及 04/14/16 步限记录，确认通讯邮箱、贡献、利益冲突、基金、数据公开位置及期刊 AI 披露要求。这里沿用底稿的建模记录和作者陈述，没有独立重演 MD。</p>
+<p>方法依据为 <a href="https://github.com/DT-wanf/SCI-Skills/tree/dbb59f586d9d9763813a1884b4dbdc77916abb43">SCI-Skills 3.0.2 固定版本</a> 的文献检索、科学图件、语言润色、投稿前审查和选刊模块。原始包保存在本地。审查为作者工作稿，不代表编辑决定。</p></html>
