@@ -1,0 +1,420 @@
+--- 20261204.tex
++++ 20261213.tex
+@@ -1,343 +1,88 @@
+-% ============================================================
+-% 计算物理/计算化学论文 LaTeX 模板
+-% 编译方式：pdfLaTeX
+-% 适用方向：分子模拟、QM/MM、第一性原理、ATK/GROMACS
+-% ============================================================
+-
+ \documentclass[11pt,a4paper]{article}
+-
+-% ---------- 英文正文：不加载中文排版宏包，避免冗余字体依赖 ----------
+-
+-% ---------- 核心宏包 ----------
+-\usepackage{geometry}       % 页面设置
+-\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+-
+-\usepackage{graphicx}       % 插图
+-\usepackage{rotating}       % 横向整页补充图
+-\usepackage{amsmath,amssymb} % 数学公式
+-\usepackage{xcolor}
+-\usepackage{booktabs}       % 三线表
+-\usepackage{siunitx}        % 单位
+-\DeclareSIUnit\angstrom{\text{Å}} % 显式定义非 SI 单位，消除 siunitx 弃用警告
+-\usepackage{natbib}         % 参考文献
+-\usepackage{hyperref}       % 超链接
+-\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+-
+-\usepackage{caption}
+-\captionsetup{font=small, labelfont=bf}
++\usepackage[margin=24mm]{geometry}
++\usepackage{graphicx,booktabs,amsmath,caption}
++\usepackage[numbers,sort&compress]{natbib}
++\usepackage[hidelinks]{hyperref}
++\captionsetup{font=small,labelfont=bf}
+ \setlength{\emergencystretch}{3em}
+-\newcommand{\needinfo}[1]{\textcolor{red}{#1}}
+-
+-% ---------- 浮动体排版参数：避免出现只剩一张图的整页留白 ----------
+-\renewcommand{\topfraction}{0.85}
+-\renewcommand{\bottomfraction}{0.85}
+-\renewcommand{\textfraction}{0.10}
+-\renewcommand{\floatpagefraction}{0.80}
+-\setcounter{topnumber}{3}
+-\setcounter{bottomnumber}{3}
+-\setcounter{totalnumber}{5}
+-
+-% ---------- 标题信息 ----------
+-\title{
+-  % 论文标题
+-  \textbf{Mechanism of GSK3$\beta$-Catalyzed Phosphoryl Transfer from ATP to Tau Ser396: A QM/MM Study}
+-}
+-
+-\author{
+-  Minpu Ye$^{1}$ \quad Yan Lu$^{1,*}$\\[0.4em]
+-  \small
+-  $^{1}$School of Physics and Optoelectronic Engineering, Hainan University, Haikou 570228, China\\
+-  \small $^{*}$Corresponding author. E-mail: \needinfo{\textbf{[to be completed]}}
+-}
+-
+-\date{5 December 2026}
+-
+-% Float pages: pin floats to the top text margin instead of centring them
+-% (\@fptop stretch is what left a blank band above full-page figures).
+-\makeatletter
+-\setlength{\@fptop}{0pt}
+-\setlength{\@fpbot}{0pt plus 1fil}
+-\makeatother
+-
+-% ============================================================
+-\graphicspath{{../paper_final/}}
++\newcommand{\pg}{P$_\gamma$}
++\newcommand{\og}{O$_\gamma$}
++\newcommand{\ob}{O3$_\beta$}
++\newcommand{\oo}{O1$_\gamma$}
++\newcommand{\kcal}{kcal mol$^{-1}$}
++\newcommand{\gsk}{GSK3$\beta$}
++\newcommand{\pic}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=#2\linewidth]{F#1}\caption{#3}\end{figure}}
++\title{\textbf{Phosphoryl alignment and proton orientation diverge along a constrained scan of Tau Ser396 in a model of GSK3$\beta$}}
++\author{Minpu Ye \quad Yan Lu\\[3pt]\small School of Physics and Optoelectronic Engineering, Hainan University, Haikou, China}
++\date{\small Author review draft, 13 December 2026}
+ \begin{document}
+ \maketitle
+-\begin{center}\fcolorbox{orange}{yellow!8}{\parbox{0.91\linewidth}{\textbf{Full author-review revision.} All six main figures and both supplementary figures are retained in their original order. Figures 3, 5, 6 and S1--S2 contain archived electronic quantities from reversed link-H inputs. Their numerical interpretation awaits reconciliation with corrected outputs. Figure 4 has been extended using the existing geometry data. This document preserves the manuscript framework for author review.}}\end{center}
++\begin{abstract}
++The approach of a substrate oxygen to ATP can produce a nearly linear phosphoryl-transfer geometry. Does the substrate proton simultaneously align with a phosphate oxygen? We examined 26 constrained geometries of an unprimed Tau peptide bound to glycogen synthase kinase 3$\beta$. Between scan points 10 and 23, the Ser396 \og--\pg--\ob{} angle opened from 138.6$^\circ$ to 177.0$^\circ$, while the \og--H--\oo{} angle fell from 172.0$^\circ$ to 87.7$^\circ$. At point 23 the hydroxyl hydrogen lay closer to the Ser396 backbone carbonyl oxygen (1.63 \AA) than to \oo{} (2.27 \AA). In the next sampled geometry its nearest oxygen was \oo{} (1.02 \AA). Embedded electronic single points likewise showed a change in the dominant reported O--H bond order across this interval. Correcting five boundary hydrogen directions changed the electronic energy rise to point 23 by 16.12 \kcal{} without changing the real-atom coordinates. The two angular coordinates thus describe distinct aspects of this modeled approach. The sampled structures bracket a change in proton location but leave the route between them unresolved.
++\end{abstract}
++\noindent\textbf{Keywords} Tau Ser396, GSK3$\beta$, phosphoryl transfer, proton orientation, electrostatic embedding
++\section{Introduction}
++GSK3$\beta$ phosphorylates sites in the C-terminal region of Tau, including Ser396 \cite{chakraborty2024}. Tau priming influences the response to kinase regulation \cite{hajjar}. Substrate recognition and chemical geometry pose different questions. For example, in a GSK3$\beta$ complex with $\beta$-catenin, a phosphomimetic substitution preserved the crystallographic binding arrangement while strongly reducing reactivity \cite{enos}. This distinction motivates an explicit comparison of local geometric descriptors in a Tau model.
+ 
+-% Author note removed before submission.
++Prior calculations on GSK3$\beta$ examined how metal substitution affects catalysis \cite{reilley2021}. In Abl1, competing proton acceptors and magnesium stoichiometries were evaluated using free-energy calculations \cite{bjelic2025}. Here we ask a narrower question. As the Ser396 oxygen approaches the terminal phosphorus in one modeled complex, does the geometry that favors in-line attack also orient its hydrogen toward the phosphate? We compare the two angles at identical scan indices, locate the hydrogen relative to neighboring oxygens and assess how the electronic profile depends on the construction of the quantum boundary.
++\section{Model and analysis}
++\subsection{Starting structure and coordinate sequence}
++The kinase model was derived from PDB 1PYX with the nucleotide analogue converted to ATP \cite{bertrand2003}. The unprimed peptide VYKSPVVSG (Tau 393--401) was positioned using the substrate geometry of the CDK2 complex 1QMZ \cite{brown1999}. Chain D residue 4 corresponds to Ser396. The archived preparation protocol specifies CHARMM36, TIP3P water and 0.15 M NaCl with restrained equilibration and a 5 ns unrestrained segment in OpenMM \cite{huang2013,jorgensen1983,eastman2024}. A single configuration was used. Removing water and bulk ions left 5708 atoms including two Mg$^{2+}$ ions (Fig.~1). This choice removes water ligands and potential water-mediated proton contacts.
++\pic{1}{1}{Modeled GSK3$\beta$--Tau complex. (a) Initial structure with the peptide in gold and the kinase lobes in teal and grey. (b) Product-like endpoint. The labels PG, O1G and O3B denote \pg, \oo{} and \ob. The two views show points 0 and 25, respectively. The initial label denotes the start of the scan. The endpoint hydrogen label identifies the tracked H by its final position.}
+ 
+-% ---------- 摘要 ----------
+-\begin{abstract}
+-Glycogen synthase kinase 3$\beta$ (GSK3$\beta$) contributes to Tau phosphorylation, while the chemical changes at Ser396 remain an important molecular question. We examine a modeled GSK3$\beta$--Tau nonapeptide complex using a 26-point coordinate sequence generated by constrained relaxation on the MACE-MPA-0 potential and subsequently evaluated with electrostatically embedded QM/MM single points. The intended QM region comprises 50 real atoms and five boundary hydrogens, including ATP triphosphate, the Ser396 side chain, Lys85, Asp200, Asn186 and two Mg$^{2+}$ ions. Along the existing structural sequence, P$_\gamma$--O3$\beta$ elongates from 1.66 to 2.80 \si{\angstrom}, the O$\gamma$--P$_\gamma$--O3$\beta$ arrangement becomes nearly in-line, and the Ser396 proton is located on O1$\gamma$ in the last two structures. These observations suggest a candidate phosphate-directed proton-transfer sequence in this unprimed, water-depleted model. The loss of hydrogen-bond alignment near pt23 and the fixed-charge treatment of Asp181 limit mechanistic interpretation. An input audit identifies reversed boundary-cap vectors in the archived electronic calculations, so their numerical profile and population analyses are retained for author review pending corrected-data reconciliation. The present evidence supports model-specific structural changes. Pathway preference, native-site general-base independence and a quantitative activation barrier remain unresolved.
+-\vspace{0.5em}
+-\noindent\textbf{Keywords:} GSK3$\beta$; Tau Ser396; QM/MM; phosphoryl transfer; constrained relaxation
+-\end{abstract}
++The archived MACE-MPA-0 scan used ASE and a harmonic restraint on $r=d($\og, \pg$)$ \cite{batatia2022,larsen2017}. The 26 targets decreased from 5.00 to 1.60 \AA{} in 0.136 \AA{} steps with a force constant of 1000 eV \AA$^{-2}$. Points 4, 14 and 16 reached the optimization step limit in the scan record. We retained them to display the entire sequence. We use this potential as a structure generator. Its accuracy for the chemistry of this enzyme site has not been established. The imposed coordinate orders configurations and supplies no time scale. No subsequent QM/MM geometry optimization enters this analysis.
+ 
+-% ============================================================
+-\section{Introduction}
+-% 引言结构：
+-% 1. 大背景（阿尔茨海默病 → Tau蛋白过度磷酸化）
+-% 2. 聚焦到GSK3β的作用
+-% 3. 前人研究做了什么、还有什么没解决
+-% 4. 本工作要做什么、用什么方法、得到什么结论
++\subsection{Electronic embedding and boundary definition}
++ORCA 6.1.1 single points used the input specification \texttt{wB97X-D3BJ} with 6-31+G(d,p), TightSCF and DefGrid2 \cite{orca6}. The neutral singlet quantum cluster (274 electrons, 685 basis functions) contained 50 real atoms from ATP triphosphate including O5$'$, two Mg$^{2+}$ ions and the side chains of Ser396, Lys85, Asp200 and Asn186, plus five link hydrogens. Each configuration supplied 5658 embedding charges totaling $+8.90\,e$. The point-charge distribution varies with the configuration. The real atoms and embedding charges were matched between boundary constructions at each index. Asp181 and the Ser396 backbone carbonyl were represented by fixed charges.
++\pic{2}{.92}{Boundary construction. Indices refer to zero-based ORCA input positions. The link hydrogen lies on the ray from the retained QM atom toward its MM partner. The length is measured from the anchor.}
+ 
+-Alzheimer's disease (AD) is a progressive neurodegenerative disorder and the most common cause of dementia in the elderly.
+-One of its core pathological hallmarks is the hyperphosphorylation of the microtubule-associated protein Tau, which promotes its aggregation into intracellular neurofibrillary tangles (NFTs)~\cite{grundke1986,hanger2009}.
+-Glycogen synthase kinase 3$\beta$ (GSK3$\beta$) is a key kinase responsible for Tau phosphorylation \textit{in vivo}, and its dysregulation is closely associated with NFT formation~\cite{li2006,cho2003}.
++For each anchor $\mathbf a$ and partner $\mathbf b$, the link position was $\mathbf a+\ell(\mathbf b-\mathbf a)/|\mathbf b-\mathbf a|$ (Fig.~2). An earlier construction reversed this vector. We used the reversed series only to quantify orientation sensitivity at fixed real-atom coordinates and matched embedding charges. We computed $\Delta E_i=(E_i-E_0)\times627.509474$ in \kcal{} from ORCA energies in hartree, separately for each construction. These values describe embedded cluster energies with neither the full classical environment energy nor thermal averaging.
+ 
+-Phosphoryl transfer is one of the most fundamental reactions in biology, and its mechanism in protein kinases has been extensively studied using combined quantum mechanics/molecular mechanics (QM/MM) methods~\cite{roston2018}.
+-For the closely related cyclin-dependent kinase 2 (CDK2), free-energy simulations place the barrier of the base-assisted pathway at 10.8 kcal mol$^{-1}$~\cite{smith2011}, and a QM/MM potential-energy study of the same enzyme reports a barrier of 14.3 kcal mol$^{-1}$ for that step~\cite{recabarren2019}.
+-A central mechanistic question in these studies is whether phosphoryl transfer proceeds through a concerted associative pathway or a stepwise dissociative pathway, and how the protein environment steers the reaction between the two~\cite{roston2018,smith2011}.
+-Crystal structures define the GSK3$\beta$ nucleotide site and phosphate-primed substrate recognition~\cite{dajani2001,terhaar2001,bertrand2003,bax2001}. Earlier atomistic work by Reilley, Arraf and Alexandrova examined GSK3$\beta$ phosphorylation and metal substitution using QM/DMD-derived models and reaction surfaces~\cite{reilley2021}. The present study addresses an explicitly identified Tau Ser396 nonapeptide model with protein point-charge embedding. Its contribution is evaluated against that prior work. Modeling a particular Tau site establishes the identity of the modeled substrate, while biological site preference requires additional comparisons. Recent experiments connect GSK3$\beta$-dependent Tau phosphorylation to aggregation and AD-like filaments~\cite{chakraborty2024}, and show that filament core structure and fuzzy-coat phosphorylation contribute to Tau seeding~\cite{kasen2025}. These findings provide biological context for studying the chemical step.
++\subsection{Geometric and electronic observables}
++Indices 30, 37, 48, 31 and 49 identify \pg, \ob, \og, \oo{} and the tracked H. We measured the attack angle at \pg{} and the proton angle at H. Mg1 and Mg2 correspond to indices 43 and 44. We matched the backbone O to chain D residue 4, atom O, and verified its $-0.51\,e$ charge at all 26 positions. We compared Mulliken populations and Mayer indices from the same converged electronic solutions. ORCA printed pair indices above 0.100000. Unreported values remain missing.
++\section{Results and discussion}
++\subsection{Approach and electronic energy}
++The shortest sampled \pg--\og{} separation was 1.600 \AA{} at point 25. The leaving-group distance \pg--\ob{} changed little through point 13 (1.662 \AA), then increased to 2.434 \AA{} at point 23 and 2.795 \AA{} at point 25. The corrected embedded energy reached its minimum at point 10 and its maximum at point 23 (Fig.~3). The difference was 45.88 \kcal{} from the sampled minimum and 42.24 \kcal{} from point 0. The fall of 28.74 \kcal{} between points 23 and 24 coincided with changes in several coordinates (Table~1). The discrete scan supplies no stationary-point test or thermodynamic barrier.
++\pic{3}{.91}{Corrected embedded single points (a) and the approaching and departing oxygen distances (b). In this and subsequent line plots the shaded interval separates points 23 and 24. Lines guide the eye across discrete structures.}
++\begin{table}[!htbp]\centering
++\caption{Selected geometries and corrected embedded energies. Distances are in \AA, angles in degrees and energy differences in \kcal{} relative to point 0.}
++\small\begin{tabular}{lrrrrr}\toprule
++Point &0&10&23&24&25\\\midrule
++\pg--\og &$5.000$&$3.640$&$1.872$&$1.735$&$1.600$\\
++\pg--\ob &$1.660$&$1.658$&$2.434$&$2.782$&$2.795$\\
++\og--H &$0.975$&$0.998$&$1.046$&$2.377$&$2.362$\\
++H--\oo &$2.955$&$1.610$&$2.273$&$1.023$&$1.016$\\
++\og--\pg--\ob &$138.2$&$138.6$&$177.0$&$179.3$&$178.2$\\
++\og--H--\oo &$160.2$&$172.0$&$87.7$&$86.3$&$84.0$\\
++$\Delta E$ &$0.00$&$-3.64$&$42.24$&$13.50$&$12.07$\\\bottomrule
++\end{tabular}\end{table}
++\subsection{The two alignments diverge}
++At point 10 the \og--H--\oo{} arrangement was nearly linear, although the attack angle was only 138.6$^\circ$. By point 23 the attack angle had opened by 38.5$^\circ$ while the proton angle had closed by 84.3$^\circ$. Both Mg--\ob{} distances shortened overall, from 3.36 and 3.20 \AA{} to 2.08 and 2.16 \AA{} (Fig.~4). These contacts describe the changing position of the leaving oxygen in the water-depleted model.
+ 
+-In this work, we employ a combined QM/MM approach to systematically investigate the phosphoryl transfer mechanism at Ser396, starting from the GSK3$\beta$--AMP-PNP$\cdot$2Mg$^{2+}$ crystal structure (PDB ID: 1PYX) with the Tau 393--401 peptide modeled into the substrate-binding path.
+-Reaction-coordinate geometries are generated by constrained relaxation on an equivariant machine-learned interatomic potential~\cite{batatia2022,batatia2024} and subsequently evaluated with QM/MM single points. The geometry sequence, electronic energy profile and population analysis are treated as distinct evidence. The archived electronic calculations require boundary-cap correction, as detailed below.
+-We focus on (1) the reaction pathway and the highest point of the energy profile, (2) the catalytic roles of the key residues Lys85, Asp200, and Asn186, and (3) the coordination and stabilizing effects of the two Mg$^{2+}$ ions.
++The nearest noncovalent oxygen contact of the hydroxyl H at point 23 was the Ser396 backbone carbonyl. The \og--H--O$_{\mathrm{backbone}}$ angle was 151.5$^\circ$. At point 24 the short covalent contact instead involved \oo{}, and the \oo--H--O$_{\mathrm{backbone}}$ angle was 169.1$^\circ$. The carbonyl contact persisted across the change in hydrogen position. Its fixed-charge representation precludes testing carbonyl protonation. The discrete structures also leave open how the hydrogen reorients between these configurations.
++\pic{4}{.87}{Metal contacts (a), hydrogen contacts (b) and angular descriptors (c). Backbone O is the Ser396 carbonyl oxygen. In panel c, H remains the angle vertex after the closest oxygen switches, so the last two values describe geometry with a different donor assignment.}
++\subsection{Sensitivity of the electronic interpretation}
++Correcting the five cap directions increased the relative energy at point 23 from 26.12 to 42.24 \kcal{} and shifted the sampled minimum from point 8 to point 10 (Fig.~5). At point 13 the change had the opposite sign, from $+2.85$ to $-1.09$ \kcal. The correction therefore changes the shape of the profile. The common maximum index alone would conceal this sensitivity. Reversing a cap is a construction error, so the comparison provides no estimate of statistical uncertainty.
++\pic{5}{.88}{Boundary diagnostic. Panel a compares matched corrected and reversed-cap series. Panel b subtracts the reversed relative energy from the corrected relative energy at each point. Only corrected inputs contribute to the reported electronic descriptors.}
+ 
+-% ============================================================
+-\section{Computational Details}
+-% 方法部分要写清楚，让别人能重复你的计算
+-
+-\subsection{System Setup and Equilibration}
+-The kinase domain was taken from the GSK3$\beta$--AMP-PNP--2Mg$^{2+}$ crystal structure (PDB ID: 1PYX, 2.40 \si{\angstrom})~\cite{bertrand2003}, with ATP generated from the crystallographic ANP. The substrate nonapeptide VYKSPVVSG (Tau 393--401, chain D; Ser396 at position 4) was placed along the substrate-binding path of the CMGC kinase family using the CDK2--cyclin A--substrate peptide complex (PDB ID: 1QMZ) as a template~\cite{brown1999}, and missing atoms were rebuilt with PDBFixer~\cite{eastman2017}. The resulting complex contains 5708 atoms (protein 5526; ATP$\cdot$2Mg$^{2+}$ 45; peptide 137). Classical MD simulations were carried out with OpenMM 8.5.2~\cite{eastman2024} using the CHARMM36 force field~\cite{huang2013} and TIP3P water~\cite{jorgensen1983}; the system was solvated in a cubic box with a 1.0 nm solute margin and 0.15 M NaCl (89479 atoms in total). After energy minimization, the system was equilibrated in the NVT ensemble at 310 K and then in the NPT ensemble with stepwise release of positional restraints, followed by a 5 ns unrestrained run. The archived preparation record describes selection by clustering the active-site and peptide heavy-atom RMSD. The trajectory, cluster definition and representative-frame selection remain to be reconciled with the original MD analysis scripts. Water and ions were then removed, including the two crystallographic water molecules bound to the second Mg$^{2+}$ ion in PDB 1PYX, giving the 5708-atom model used in all subsequent calculations.
+-
+-\subsection{Constrained Relaxation Scan at the MACE-MPA-0 Level}
+-The reaction coordinate is the distance between the nucleophilic oxygen of the Ser396 hydroxyl group (O$\gamma$) and the $\gamma$-phosphorus of ATP (P$_\gamma$). Geometries along this coordinate were generated on the MACE-MPA-0 machine-learned potential (medium model; mace-torch 0.3.16 with ASE)~\cite{batatia2022,batatia2024,larsen2017}. After initial single-point evaluation and FIRE relaxation of the full complex (force criterion 0.05 eV \si{\angstrom^{-1}})~\cite{bitzek2006}, the O$\gamma$$\cdots$P$_\gamma$ distance was scanned from 5.00 to 1.60 \si{\angstrom} over 26 equidistant points (spacing 0.136 \si{\angstrom}) using a two-sided harmonic restraint ($k = 1000$ eV \si{\angstrom^{-2}}). Raw energies were unbiased as $E = E_\mathrm{raw} - \frac{1}{2}k\delta^{2}$ ($|\delta| \le 0.004$ \si{\angstrom} at all 26 points; the correction is negligible but was applied as defined). Twenty-three of the 26 points converged within the preset criteria, and the three step-limited points (04, 14 and 16) lie away from the barrier region. The restrained scan generates the geometry sequence. Quantitative electronic energies are evaluated separately at the QM/MM level. Local features involving the step-limited points are not interpreted as intermediates.
+-
+-\subsection{QM/MM Single-Point Calculations}
+-Relative energies were evaluated by QM/MM single-point calculations with ORCA 6.1.1~\cite{neese2020} on the Beilong SuperCloud computing platform. The QM region comprises 55 atoms (50 real atoms plus 5 link hydrogens): the ATP triphosphate group and O5$'$, the Ser396 side chain, the two Mg$^{2+}$ ions, and the side chains of Lys85, Asp200 and Asn186, giving a total formal charge of 0. The five QM--MM covalent cuts---ATP O5$^\prime$--C5$^\prime$, Ser396 C$\alpha$--C$\beta$, Lys85 C$\alpha$--C$\beta$, Asp200 C$\alpha$--C$\beta$ and Asn186 C$\alpha$--C$\beta$ (Figure~\ref{fig:scheme})---were capped with standard link hydrogens (O--H 0.96 \si{\angstrom}; C--H 1.09 \si{\angstrom}). The five sites were chosen so that no cut interrupts the conjugated system of the reacting groups: each one replaces a C$\alpha$--C$\beta$ bond of a side chain, or the exocyclic C5$^\prime$--O5$^\prime$ bond of the ribose, by a C--H or O--H bond to a link hydrogen. All QM atoms were described at the wB97X-D3BJ/6-31+G(d,p) level~\cite{chai2008,grimme2010,grimme2011} (685 basis functions, 274 electrons; the RIJCOSX approximation with the automatically assigned def2/J auxiliary basis~\cite{weigend2006}), with TightSCF and DefGrid2 settings. The surrounding environment was represented by the CHARMM36 point charges (5658 points; net charge +8.90 $e$) within the standard electrostatic-embedding scheme. All reported energies are single-point electronic energies without zero-point or entropy corrections; the 26 inputs were generated automatically and passed five consistency checks (QM atom count, cut definitions, formal charge, Mg$^{2+}$ coordination and point-charge count). No QM/MM geometry relaxation was performed: with the Coulomb-only point-charge embedding, unrestrained relaxation of the complex is unstable, and the scan geometries were therefore used directly as single-point inputs.
+-
+-\noindent\textbf{Boundary-input audit.} All 26 archived production coordinate blocks match the old XYZ files. The five link-H vectors at each point point opposite to the intended retained-QM-to-excluded-MM direction. Reversing these vectors changes cap coordinates by 1.92 \si{\angstrom} for O--H and 2.18 \si{\angstrom} for C--H, while preserving all 50 real-atom coordinates. The corrected placement is $\mathbf r_H=\mathbf r_Q+L(\mathbf r_M-\mathbf r_Q)/|\mathbf r_M-\mathbf r_Q|$. All 24 archived sensitivity outputs also match the old coordinates. Thus, the 50 existing outputs reproduce the historical figures but do not validate the intended corrected partition. Electronic values below are explicitly historical and await corrected-data reconciliation. No additional calculation was started during this revision.
+-
+-\subsection{Cross-Checks and Robustness}
+-Six representative points along the reaction coordinate (d(O$\gamma$$\cdots$P$_\gamma$) = 5.00, 3.23, 2.01, 1.87, 1.74 and 1.60 \si{\angstrom}) were re-evaluated in four independent variations: (i) at the B3LYP-D3BJ/6-31+G(d,p) level~\cite{becke1993,lee1988,grimme2010,grimme2011}; (ii) with the wB97M-V functional~\cite{mardirossian2016} (VV10; DefGrid3); (iii) with def2-TZVP basis sets~\cite{weigend2005} on both Mg$^{2+}$ ions (all other atoms unchanged); and (iv) with a net-neutralized point-charge environment. A reverse-protonation control probed the proton-transferred states; the stationarity of the highest point was examined by a partial Hessian assembled from 37 finite-difference gradient calculations on six core atoms (P$_\gamma$, O1$\gamma$, O2$\gamma$, O3$\beta$, O$\gamma$ and the transferring proton); and contacts between QM atoms and environment point charges were screened to exclude unphysically short distances. The numerical outcomes of these checks are reported together with the energy profile.
+-
+-
+-% ============================================================
+-\section{Results and Discussion}
+-
+-The different levels of the analysis build on one another, and the results are presented in that order: the reactive site and the QM/MM partitioning are described first, followed by the energy profile and the structural evolution of the phosphoryl group along the transfer coordinate, the catalytic roles of the residues included in the QM region, the cross-checks that establish the robustness of the electronic-structure description, the mechanistic picture that follows from them together with its comparison with related kinases, and finally the methodological scope of the approach.
+-
+-\subsection{Active-Site Structure}
+-
+-Figure~\ref{fig:structure} shows the overall architecture of the GSK3$\beta$--Tau--ATP$\cdot$2Mg$^{2+}$ complex and a close-up of the phosphoryl-transfer site, and Figure~\ref{fig:scheme} shows the reactive-site chemistry of the phosphoryl-transfer machinery. The Tau nonapeptide VYKSPVVSG (residues 393--401) is positioned along the substrate-binding path, placing Ser396 next to the ATP triphosphate and the two Mg$^{2+}$ ions. In the QM/MM setup, the 55-atom QM region comprises the ATP triphosphate chain, the Ser396 side chain, both Mg$^{2+}$ ions and the side chains of Lys85, Asp200 and Asn186, embedded in 5658 surrounding point charges (net charge $+8.90$ $e$); the QM and MM subsystems are joined by five covalent cuts (ATP O5$^\prime$--C5$^\prime$, Ser396 C$\alpha$--C$\beta$, Lys85 C$\alpha$--C$\beta$, Asp200 C$\alpha$--C$\beta$ and Asn186 C$\alpha$--C$\beta$), each capped by a link hydrogen. At the reference state of the reaction-coordinate scan, d(O$\gamma$$\cdots$P$_\gamma$) = 5.00 \si{\angstrom}, the Ser396 hydroxyl group is intact (d(O$\gamma$--H) = 0.98 \si{\angstrom}), and the O$\gamma$--P$_\gamma$--O3$\beta$ angle is 138.2$^\circ$. The P$_\gamma$--O3$\beta$ bond and the shortest Mg$^{2+}$$\cdots$O3$\beta$ distance are 1.66 and 3.20 \si{\angstrom}, respectively. This geometry defines the reactant state (R), which serves as the reference for the geometric and energetic analysis in the following sections.
+-\begin{figure}[htbp]
+-  \centering
+-  \includegraphics[width=\textwidth]{figures_final5_20261119/fig1_complex_structure_updated.png}
+-  \caption{Structure of the GSK3$\beta$--Tau--ATP$\cdot$2Mg$^{2+}$ complex and close-up of the phosphoryl-transfer site. (a) Reactant state at the start of the reaction-coordinate scan (d(O$\gamma$$\cdots$P$_\gamma$) = 5.00 \si{\angstrom}): the GSK3$\beta$ N-lobe and C-lobe (chain A) are shown as teal and gray cartoons, respectively; the Tau nonapeptide (chain D; residues 393--401, VYKSPVVSG) is drawn as a gold cartoon, with the phospho-acceptor Ser396 at position 4 shown as sticks and its hydroxyl oxygen O$\gamma$ highlighted by a sphere. The nucleotide is shown as sticks using element colours (O red, N blue and P orange), and the two Mg$^{2+}$ ions are shown as green spheres. (b) Close-up of the active site at the product-like endpoint (d(O$\gamma$$\cdots$P$_\gamma$) = 1.60 \si{\angstrom}): side chains of GSK3$\beta$ residues within 4.6 \si{\angstrom} of the ATP/Mg$^{2+}$ cluster are shown as pale-gray sticks and the protein backbone as a semi-transparent cartoon with a transparent surface; the Tau peptide and nucleotide follow the colour scheme of (a). Dashed lines mark key distances and contacts. Atom labels and their associated leaders use O red, P orange and Mg green; PG, O1G and O3B correspond to P$_\gamma$, O1$\gamma$ and O3$\beta$, respectively. At this endpoint the O$\gamma$--P$_\gamma$ bond is largely formed, and the Ser396 hydroxyl proton has been transferred to O1$\gamma$, giving phospho-Ser396 and a bound ADP-like nucleotide; no ADP dissociation is implied.}
+-  \label{fig:structure}
+-\end{figure}
+-
+-\begin{figure}[htbp]
+-  \centering
+-  \includegraphics[width=0.98\textwidth]{figures_final5_20261119/fig2_reactive_site_qmmm_cuts_redrawn.png}
+-  \caption{Reactive-site chemistry and QM/MM partitioning. The five numbered items define the covalent bonds cut at the QM--MM boundary and are not five reaction steps: ATP O5$^\prime$--C5$^\prime$ (Cut 1), Ser396 C$\alpha$--C$\beta$ (Cut 2), Lys85 C$\alpha$--C$\beta$ (Cut 3), Asp200 C$\alpha$--C$\beta$ (Cut 4) and Asn186 C$\alpha$--C$\beta$ (Cut 5). Cut 1 is drawn as a chemical structure beside its molecular close-up; Cuts 2--5 are drawn as chemical structures above the corresponding close-ups. In the chemical structures the red squiggle marks the cut bond and the green H$^{*}$ denotes the link atom placed on the QM side. In the close-ups the protein backbone is shown as a semi-transparent teal cartoon, the Tau peptide is gold, the cut residue is shown as grey sticks, and dashed markers locate the corresponding boundary. The QM region comprises 50 real atoms plus five link hydrogens (55 atoms in total).}
+-  \par\smallskip\noindent{\footnotesize\color{orange!60!black}\textbf{Drawing audit.} The original chemical drawing is retained. Its neutral phosphate OH groups and free-residue-style backbone depiction require reconciliation with the actual simulated charge/protonation states. H* locations in the drawing do not validate the old XYZ cap directions.}\label{fig:scheme}
+-\end{figure}
+-
+-
+-\subsection{Reaction Pathway and Energy Profile}
+-
+-Figure~\ref{fig:profile} retains the historical energy profile to preserve the original manuscript framework and allow point-by-point reconciliation. Direct extraction of the old production outputs gives a maximum of $+26.1228$ kcal mol$^{-1}$ at pt23 relative to pt00 and a minimum of $-4.0382$ kcal mol$^{-1}$ at pt08. Thus, the rise from the lowest sampled point to pt23 in that historical profile is 30.1610 kcal mol$^{-1}$. The subsequent pt24 and pt25 values are approximately $+9.13$ and $+6.83$ kcal mol$^{-1}$. All use the old boundary caps. These numbers are excluded from the current activation-energy conclusion. The shallow feature near the step-limited pt16 is not assigned a mechanistic role.
+-\begin{figure}[htbp]
+-  \centering
+-  \includegraphics[width=0.88\textwidth]{figures_final5_20261119/fig3_energy_profile.pdf}
+-  \caption{QM/MM reaction path for phosphoryl transfer from ATP to Ser396. (a) Relative energy profile for the 26 constrained-scan structures (d(O$\gamma$$\cdots$P$_\gamma$) = 5.00 $\to$ 1.60 \si{\angstrom}; MACE-MPA-0 geometries), computed at the wB97X-D3BJ/6-31+G(d,p) level. The 55-atom QM region comprises the ATP triphosphate through O5$^\prime$, the complete Ser396 side chain, both Mg$^{2+}$ ions, and the side chains of Lys85, Asp200 and Asn186, embedded in the CHARMM36 MM environment; five link hydrogens cap the QM--MM boundaries. Energies are relative to the starting structure at 5.00 \si{\angstrom}, and the scan coordinate decreases from left to right. The vertical orange dashed line marks the highest scanned point (1.872 \si{\angstrom}, $+26.1$ kcal mol$^{-1}$); the pale-blue band spans the proton-transferred interval 1.600--1.734 \si{\angstrom}, and the open diamonds mark the two structures at 1.734 and 1.600 \si{\angstrom} in which the Ser396 hydroxyl proton has been transferred to the $\gamma$-phosphate. The profile has a shallow minimum of $-4.0$ kcal mol$^{-1}$ at 3.91 \si{\angstrom}, rises to the maximum at pt23, and then drops to $+9.1$ and $+6.8$ kcal mol$^{-1}$ after proton transfer. (b) Projection of the same 26 scan points onto the d(O$\gamma$$\cdots$P$_\gamma$) (forming) versus d(P$_\gamma$--O3$\beta$) (breaking) plane, colored by relative energy. The gray line follows the scan order; R and P mark the reactant and product-like endpoints. At pt23, the Mayer bond orders of the forming and breaking P--O bonds are approximately 0.20 in the historical output. These two values do not determine pathway preference or intermediate lifetime. Panel (b) is a projection of a one-dimensional constrained scan, not a two-dimensional potential-energy surface. Neither panel reports a relaxed transition state or a free-energy surface.}
+-  \par\smallskip\noindent{\footnotesize\color{orange!60!black}\textbf{Author-review data status.} Electronic values in this figure use the archived reversed-cap inputs and await corrected-data reconciliation.}\label{fig:profile}
+-\end{figure}
+-
+-
+-The two terminal structures have the proton located on O1$\gamma$. Their positions in scan order are shown with open diamonds in Figure~\ref{fig:profile}. The distance projection in panel (b) represents the same one-dimensional sequence. It cannot establish the absence of an alternative intermediate or determine a reaction timescale. The archived pt23 Mayer bond orders of 0.1957 and 0.2005 describe the old electronic model. Similar values alone cannot classify a pathway as concerted, associative or dissociative. Table~\ref{tab:geometry} retains the geometric comparison and marks its energy row as historical.
+-
+-\begin{table}[htbp]
+-  \centering
+-  \caption{Key geometric parameters and relative QM/MM energies at the reactant state (R), the highest point of the scan (M) and the product-like endpoint (P) of the phosphoryl-transfer coordinate, corresponding to scan points at d(O$\gamma$$\cdots$P$_\gamma$) = 5.00, 1.87 and 1.60 \si{\angstrom}, respectively. Energies are relative to R; the O$\gamma$--P$_\gamma$--O3$\beta$ angle reaches its largest value, 179.3$^\circ$, at d(O$\gamma$$\cdots$P$_\gamma$) = 1.74 \si{\angstrom}.}
+-  \begin{tabular}{lccc}
+-    \toprule
+-    Parameter & R & M & P \\
+-    \midrule
+-    P$_\gamma$--O3$\beta$ (\si{\angstrom}) & 1.66 & 2.43 & 2.80 \\
+-    Shortest Mg$^{2+}\cdots$O3$\beta$ (\si{\angstrom}) & 3.20 & 2.08 & 2.08 \\
+-    O$\gamma$--P$_\gamma$--O3$\beta$ (\si{\degree}) & 138.2 & 177.0 & 178.2 \\
+-    O$\gamma$--H (\si{\angstrom}) & 0.98 & 1.05 & 2.36 \\
+-    H$\cdots$O1$\gamma$ (\si{\angstrom}) & 2.95 & 2.27 & 1.02 \\
+-    Historical relative energy (kcal mol$^{-1}$) & 0.00 & $+26.1$ & $+6.8$ \\
+-    \bottomrule
+-  \end{tabular}
+-  \label{tab:geometry}
+-\end{table}
+-
+-The key structural changes between the reactant and product-like endpoints shown in Figure~\ref{fig:structure}---substrate approach, P$_\gamma$--O3$\beta$ elongation, the scan maximum and the post-maximum proton transfer---are followed step by step through the complete eight-state sequence of Figure~\ref{fig:mechanism}, the closing figure of this work.
+-
+-The evolution of the phosphoryl-group geometry along the reaction coordinate is shown in Figure~\ref{fig:geom}. The P$_\gamma$--O3$\beta$ bond remains essentially constant at 1.66 \si{\angstrom} while d(O$\gamma$$\cdots$P$_\gamma$) decreases from 5.00 to about 3.0 \si{\angstrom}, and then lengthens progressively as the new O$\gamma$--P$_\gamma$ bond forms, reaching 2.79 \si{\angstrom} at the endpoint (Figure~\ref{fig:geom}a). P$_\gamma$--O3$\beta$ elongation accompanies the prescribed approach of the Ser396 oxygen in the generated sequence. Over the same interval the shortest Mg$^{2+}$$\cdots$O3$\beta$ distance contracts from 3.20 to 2.08 \si{\angstrom} (Figure~\ref{fig:geom}b): the O3$\beta$ oxygen of the nascent ADP approaches the dinuclear Mg$^{2+}$ center and remains at 2.08 \si{\angstrom} at the product-like endpoint, a structural correlation that does not isolate an energetic contribution to catalysis.
+-\begin{figure}[htbp]
+-  \centering
+-  \includegraphics[width=0.95\textwidth]{geometry_reaudited.pdf}
+-  \caption{Coupled structural changes across the same 26 existing scan geometries, remeasured in this revision. (a) P$_\gamma$--O3$\beta$. (b) Separate Mg1--O3$\beta$ and Mg2--O3$\beta$ distances. (c) O$\gamma$--H and H--O1$\gamma$. (d) The O$\gamma$--H--O1$\gamma$ angle at H and the O$\gamma$--P$_\gamma$--O3$\beta$ angle at P$_\gamma$. Shading identifies pt24--pt25, where the proton is located on O1$\gamma$. Curves connect discrete structures in scan order. The pt23 proton-contact angle is 87.7$^\circ$ despite the near-in-line attack angle of 177.0$^\circ$. Distances are in \si{\angstrom} and angles in degrees. This figure extends the original Figure 4 with the missing angular descriptor and separates the two metal contacts.}
+-  \label{fig:geom}
+-\end{figure}
+-
+-
+-The existing geometries place the hydroxyl proton on Ser396 through pt23 and on O1$\gamma$ at pt24 and pt25 (Figure~\ref{fig:geom}c). At pt23, d(O$\gamma$--H)=1.046 \si{\angstrom} and d(H--O1$\gamma$)=2.273 \si{\angstrom}. At pt24, these become 2.377 and 1.023 \si{\angstrom}. The O$\gamma$--H--O1$\gamma$ angle decreases from 166.2$^\circ$ at pt13 to 94.6$^\circ$ at pt22 and 87.7$^\circ$ at pt23. Consequently, the near-maximum contact is poorly aligned for a near-linear hydrogen bond. The stored structures establish a change in proton location but do not resolve the intervening proton-transfer path. The original fixed-geometry reverse-protonation values are retained in the calculation archive pending input-version verification. Such a control compares prepared proton positions on fixed structures and cannot independently establish a native preferred pathway.
+-
+-
+-The in-line character of the nucleophilic attack is quantified in Figure~\ref{fig:geom}d. The O$\gamma$--P$_\gamma$--O3$\beta$ angle is essentially constant at 136--138$^\circ$ while d(O$\gamma$$\cdots$P$_\gamma$) $\ge$ 3.8 \si{\angstrom} and then opens monotonically as the two reacting groups approach: from 138.2$^\circ$ in the reactant state to 177.0$^\circ$ at the highest point of the scan; it reaches its largest value, 179.3$^\circ$, one point beyond that maximum (1.74 \si{\angstrom}) and relaxes slightly to 178.2$^\circ$ at the product-like endpoint (1.60 \si{\angstrom}). The Ser396 oxygen thus attacks the $\gamma$-phosphorus along the O3$\beta$--P$_\gamma$ axis with near-perfect in-line geometry at the highest point of the scan, consistent with a near-collinear late-stage arrangement in this coordinate sequence.
+-
+-
+-\subsection{Catalytic Roles of Key Residues}
+-The phosphoryl-transfer chemistry in the active site requires the protein environment to manage substantial negative charge. The QM region therefore included the side chains of Lys85, Asp200 and Asn186, which together with the two Mg$^{2+}$ ions define the reactive shell around the phosphate groups; their roles along the computed pathway are as follows.
+-
+-The dinuclear Mg$^{2+}$ center organizes phosphate contacts in the modeled site. In the crystal structure of GSK3$\beta$ (PDB ID: 1PYX, 2.40 \si{\angstrom}), one Mg$^{2+}$ ion is coordinated by the $\alpha$-phosphate oxygen O2A, the $\gamma$-phosphate oxygen O2G, Asn186 and Asp200, while the second is coordinated by the $\beta$-phosphate oxygen O2B, the other $\gamma$-phosphate oxygen O3G, both carboxylate oxygens of Asp200 and two water molecules (Mg--O 1.97--2.36 \si{\angstrom})~\cite{bertrand2003}. In the QM/MM model the two water molecules were removed with the bulk solvent, so the second Mg$^{2+}$ site is not identical to the crystal site; the QM region retains the Asp200/Asn186 ligands and the phosphate oxygens that define the dinuclear site. Along the scan the metal--phosphate contacts rearrange, and the shortest Mg$^{2+}$$\cdots$O3$\beta$ distance contracts from 3.20 to 2.08 \si{\angstrom} (Figure~\ref{fig:geom}b), with endpoint distances of 2.079 and 2.267 \si{\angstrom} to Mg1 and Mg2, respectively. Oxygen-neighbor counts within 2.7 \si{\angstrom} increase from four to five for each ion between pt00 and pt25. These values characterize the water-depleted model. Removed water ligands limit extrapolation to the native hydrated site.
+-
+-The conserved Lys85 acts as a persistent cationic anchor for the $\beta$-phosphate: its ammonium group remains 2.79--3.14 \si{\angstrom} from the O2$\beta$ oxygen throughout the scan and tightens to 2.79 \si{\angstrom} at the highest point of the profile, where the build-up of negative charge on the phosphates is most pronounced.
+-
+-Asp200 belongs to the conserved DFG motif and coordinates the dinuclear Mg$^{2+}$ site. Asn186 provides a further metal ligand. Asp181 is the catalytic-loop residue relevant to a general-base comparison. Asp181 lies outside the reactive QM region and is represented by fixed charges, which exclude a change in its protonation state. Its distance in the present pose is therefore descriptive. This calculation cannot determine whether Asp181 participates in the preferred pathway of the native hydrated enzyme. Likewise, persistence of a Lys85 contact suggests a local structural anchor, while the magnitude of its catalytic contribution requires a corresponding energetic comparison.
+-
+-
+-\subsection{Sensitivity of the Archived Electronic-Structure Results}
+-
+-The sensitivity of the profile to the electronic-structure protocol was tested by recomputing six representative points (0, 13, 22, 23, 24 and 25; d(O$\gamma$$\cdots$P$_\gamma$) = 5.00--1.60 \si{\angstrom}) at the B3LYP-D3BJ/6-31+G(d,p) level; the resulting energy differences are shown as bars in Figure~\ref{fig:func}. At the six points examined, both functionals place the maximum at pt23 and reproduce the same ordering: a single maximum at d(O$\gamma$$\cdots$P$_\gamma$) = 1.87 \si{\angstrom}, followed by a pronounced stabilization once the proton has been transferred to O1$\gamma$. The B3LYP-D3BJ barrier (+30.6 kcal mol$^{-1}$) is 4.5 kcal mol$^{-1}$ higher than the wB97X-D3BJ value; the earliest point at 3.23 \si{\angstrom} shifts by only $-0.6$ kcal mol$^{-1}$, whereas the near-barrier and post-barrier points shift by $+4.1$ to $+5.7$ kcal mol$^{-1}$. These six-point comparisons characterize method dependence on identical old inputs. They do not independently test geometry, pathway preference or the corrected boundary model.
+-\begin{figure}[htbp]
+-  \centering
+-  \includegraphics[width=0.92\textwidth]{figures_final5_20261119/fig5_mechanism_functional.pdf}
+-  \caption{Method cross-check at six representative scan points. Bars show $\Delta E = E(\text{B3LYP-D3BJ}) - E(\text{wB97X-D3BJ})$ in kcal mol$^{-1}$; positive values indicate a higher B3LYP energy. Points are labelled by scan index and O$\gamma$$\cdots$P$_\gamma$ distance. The red bar marks the highest wB97X point (pt23, 1.872 \si{\angstrom}); the largest difference is $+5.7$ kcal mol$^{-1}$ at pt25 (1.600 \si{\angstrom}), after proton transfer. Both methods use the same 55-atom QM region and MM point-charge environment; the comparison is a method-sensitivity check, not an independent reaction coordinate.}
+-  \par\smallskip\noindent{\footnotesize\color{orange!60!black}\textbf{Author-review data status.} Electronic values in this figure use the archived reversed-cap inputs and await corrected-data reconciliation.}\label{fig:func}
+-\end{figure}
+-
+-
+-Three additional six-point variations are retained in Table~\ref{tab:S1}: wB97M-V, def2-TZVP on Mg and a net-neutralized charge environment. Their historical relative-energy changes reach approximately 1.92, 1.34 and 4.62 kcal mol$^{-1}$, respectively. Independent extraction of all 24 sensitivity outputs, including B3LYP, confirms use of the old coordinates. The roughly 4--6 kcal mol$^{-1}$ differences describe protocol sensitivity for these sampled inputs. They are not a statistical uncertainty interval and cannot account for the boundary error or model incompleteness. The corrected dataset must be evaluated before a revised numerical energetic interpretation is adopted.
+-
+-Finally, the nature of the highest point of the scan was examined directly. A partial Hessian of the six atoms that define the reaction coordinate (P$_\gamma$, O1$\gamma$, O2$\gamma$, O3$\beta$, O$\gamma$ and the transferring proton), assembled from 37 finite-difference gradient calculations, yields an 18$\times$18 matrix whose diagonalization gives 18 eigenvalues (126.1--2828.9 cm$^{-1}$). Because rigid-body motions were not projected out, these are reported as a local curvature check rather than as a complete normal-mode analysis. The residual gradients on these atoms also remain large (0.104 $E_\mathrm{h}$ bohr$^{-1}$, about 5.3 eV \si{\angstrom^{-1}}), so the highest point is a constrained geometry rather than a first-order saddle point; accordingly, its energy is reported as an apparent barrier throughout this work.
+-
+-\subsection{Mechanistic Picture and Comparison with Related Kinases}
+-
+-The structural sequence suggests phosphate-directed proton relocation coupled to changes in phosphate and magnesium geometry. In the late structures, the O$\gamma$--P$_\gamma$--O3$\beta$ arrangement is near-collinear and O3$\beta$ approaches both magnesium ions. O1$\gamma$ is uncoordinated to the metals and bears the proton in the terminal structures. This co-occurrence motivates a candidate mechanistic interpretation. It does not establish that metal coordination causes acceptor selection or that the native enzyme requires no general base. Figure~\ref{fig:mechanism} retains the original eight representative structures and historical energy annotations so that the full sequence remains available for author review.
+-
+-\begin{figure}[htbp]
+-  \centering
+-  \includegraphics[width=\textwidth]{figures_final5_20261119/fig6_mechanism_8_states.png}
+-  \caption{Complete eight-state structural evolution of phosphoryl transfer from ATP to Tau Ser396 in the GSK3$\beta$--Tau--ATP$\cdot$2Mg$^{2+}$ complex. Representative constrained-scan geometries are shown for points 0, 8, 13, 18, 22, 23, 24 and 25 (d(O$\gamma$$\cdots$P$_\gamma$) = 5.00, 3.91, 3.23, 2.55, 2.01, 1.87, 1.74 and 1.60 \si{\angstrom}, respectively). Molecular views use the actual MACE-MPA-0 coordinates; relative energies are wB97X-D3BJ/6-31+G(d,p) QM/MM single-point values referenced to point 0. Atom labels use standard element colours (O red, P orange, Mg green and C/H-associated labels grey). Cyan dashed lines mark O$\gamma$$\cdots$P$_\gamma$. Magenta dashed lines mark persistent Mg1$\cdots$O2A/O2G and Mg2$\cdots$O2B/O3G contacts; additional Mg1$\cdots$O3B and Mg2$\cdots$O3B contacts are shown independently when each is within 2.7 \si{\angstrom}. PG, O1G and O3B correspond to P$_\gamma$, O1$\gamma$ and O3$\beta$ in the manuscript. Point 23 is the scan maximum, not a validated transition state. Points 24 and 25 contain phospho-Ser396 and an ADP-like nucleotide; no ADP dissociation is implied. The two terminal structures (points 0 and 25) are shown in Figure~\ref{fig:structure}, and the energy profile to which these eight states belong is given in Figure~\ref{fig:profile}.}
+-  \par\smallskip\noindent{\footnotesize\color{orange!60!black}\textbf{Author-review data status.} Electronic values in this figure use the archived reversed-cap inputs and await corrected-data reconciliation.}\label{fig:mechanism}
+-\end{figure}
+-
+-The archived energy maximum should be compared cautiously with prior kinase calculations because the present inputs use an erroneous cap orientation and the structures were not relaxed on the QM/MM surface. Reilley et al. examined GSK3$\beta$ phosphorylation with an Asp181-related proton coordinate and metal-substitution models~\cite{reilley2021}. Their study must be discussed as a direct prior mechanistic analysis. A difference in chosen coordinates changes the routes a model can explore, but does not demonstrate that one route is preferred in the other model. Earlier CDK2 studies also distinguish base-assisted and substrate-assisted routes~\cite{smith2011,recabarren2019}. The present coordinate sequence supports a candidate structural account within its model scope. It does not rank these competing routes or establish an activation free energy.
+-
+-Other kinase studies show that metal contacts and proton-transfer arrangements can differ between systems~\cite{cheng2005,perezgallegos2017,devivo2007,jin2017}. Near-in-line geometry is a useful structural descriptor, while concertedness and associative/dissociative character concern the reaction pathway and its transition region. Recent Abl1 work compares mechanisms and magnesium occupancies using EVB free-energy calculations~\cite{bjelic2025}; a TmTK study uses QM/MM MD to examine phosphorylation~\cite{makurat2024}; KaiC work connects structural regulation with phosphorylation using structural, kinetic and reaction-surface evidence~\cite{furuike2025}. These comparisons serve explicit mechanistic or causal questions. Their presence in published studies does not itself require replicating their full experimental or computational scale for the present bounded coordinate analysis.
+-
+-The unprimed Ser396 model must also be distinguished from priming-dependent substrate recognition. The ordered phosphorylation of the Tau C-terminal region provides biological context~\cite{terhaar2001,dajani2001,li2006}. A model with only one starting pose cannot show why Ser396 is preferred over another site or establish how a priming phosphate changes binding and chemistry. Those comparisons address additional scientific questions. They are suspended in the present revision, and no biological selectivity claim is derived from this scan.
+-
+-
+-ATP-mimetic inhibitor structures identify the GSK3$\beta$ nucleotide-binding environment~\cite{bertrand2003}. The contacts displayed here may guide questions about local molecular interactions. The present calculations do not establish an inhibitor-design principle or show that perturbing O1$\gamma$ or Lys85 changes the chemical rate. These broader applications remain outside the evidence evaluated in this manuscript.
+-
+-\subsection{Methodological Scope, Limitations and Outlook}
+-
+-The MLP generates the geometry sequence, and QM/MM single points evaluate electronic properties on those geometries. Their roles should remain explicit throughout the manuscript. Functional agreement on a shared geometry is insufficient to validate that geometry. A change in point-charge treatment tests a specific embedding choice, and a partial Hessian at a nonstationary structure tests local curvature. Neither establishes a transition state. The raw inputs, atom mapping and consistent energy references are necessary for reproducing the intended calculation. The present boundary audit demonstrates why these basic checks precede interpreting apparent numerical robustness.
+-
+-
+-The model is a single-conformation, unprimed and water-depleted representation with an MLP-generated constrained coordinate. It does not sample reaction probabilities, alternative binding poses or the primed enzyme ensemble. Asp181 has no reactive protonation degree of freedom, and the Mg site lacks removed water ligands. The archived electronic inputs require cap correction. These limitations determine which statements can be made from the existing data. Additional experiments, free-energy sampling, multi-conformer scans, QM-region enlargement and priming comparisons remain paused. Each should be reconsidered only if an explicitly retained scientific claim requires the corresponding new evidence.
+-
+-
+-
+-% ============================================================
++At point 23 the Mayer indices for \pg--\ob{} and \pg--\og{} were 0.1604 and 0.1194, respectively. The \og--H index was 0.7363. In the following two structures the \oo--H indices were 0.7115 and 0.7214. These changes agree with the distance assignments in Fig.~6. The O3B Mulliken charge became less negative by $0.246\,e$ from point 0 to point 25, while O1G changed by $+0.116\,e$ (Figs.~S1 and S2). Both descriptors come from the same wavefunctions. Neither resolves the unsampled proton trajectory.
++\pic{6}{1}{Four distances at eight selected indices. Orange bars mark the two structures with H closest to \oo. The horizontal spacing is categorical. The indices correspond to selected configurations of one scan.}
++\subsection{Implications for interpreting a kinase scan}
++The opposing changes in the two angles explain why an in-line snapshot alone is insufficient to assign a phosphate-directed proton pathway. A change of the nearest oxygen is compatible with more than one intervening geometry. The Ser396 backbone contact could also depend on the fixed electrostatic representation. A comparison of alternative bases would also require reactive descriptions of those bases, as illustrated by the distinct pathway question addressed for Abl1 \cite{bjelic2025}. Our unprimed, single-pose sequence addresses local alignment. It does not distinguish native pathway preference, priming effects or the catalytic contribution of either metal.
++\clearpage
+ \section{Conclusions}
+-The existing GSK3$\beta$--Tau Ser396 scan shows progressive P$_\gamma$--O3$\beta$ elongation, a late near-in-line attack arrangement, shortening of both Mg--O3$\beta$ contacts and a terminal change in proton location to O1$\gamma$. The angular audit corrects the description of the proton contact near pt23. These findings support a model-specific structural sequence and a candidate phosphate-directed route. The archived electronic data use reversed link-H vectors, so their numerical profile, charges and bond orders require corrected-data reconciliation before energetic conclusions can be accepted. All six main figures and both supplementary figures are retained in this author-review revision to allow that reconciliation within the original paper framework. The present analysis does not establish a unique native catalytic mechanism, a quantitative activation barrier or biological site preference.
+-
++In this Ser396 model, improving phosphoryl alignment coincided with loss of proton alignment toward O1G over the interval from point 10 to point 23. The backbone carbonyl remained close to H across a subsequent switch in its nearest oxygen. The two angular descriptors and the identity of the nearest oxygen therefore convey complementary information that a phosphorus--oxygen distance alone misses.
++\section*{Data availability}
++The accompanying source tables contain the 26 structures' geometric and electronic descriptors, the matched boundary comparison and the backbone contact analysis. The plotting script records the units, atom mapping and handling of missing bond indices.
++\section*{Author contributions and disclosures}
++M.Y. carried out calculations and drafted the manuscript. Y.L. supervised the study and revised the manuscript. The authors declare no competing financial interest.
++\section*{Acknowledgments}
++Computations used the Beilong SuperCloud platform in Jilin, China.
++\bibliographystyle{unsrtnat}
++\bibliography{references}
+ \clearpage
+-\section*{Acknowledgments}
+-The calculations were performed on the high-performance computing platform of Beilong SuperCloud (Jilin, China).
+-\needinfo{\textbf{[Funding information to be confirmed: funding agency and grant number(s), or a statement that no external funding was received.]}}
+-
+-% ---------- 数据可用性 ----------
+-% ---------- 作者贡献 ----------
+-\section*{Author Contributions}
+-M.Y. carried out the calculations and drafted the manuscript. Y.L. designed and supervised the study and revised the manuscript. Both authors will review and approve the final submission version.
+-
+-\section*{Data Availability}
+-The local author-review package contains the remeasured 26-point geometries, extracted historical electronic quantities, sensitivity comparisons and audit scripts. The final journal-SI or repository destination requires author confirmation.
+-
+-% ---------- 利益冲突 ----------
+-\section*{Conflicts of Interest}
+-The authors declare no competing financial interest.
+-
+-% ---------- 参考文献 ----------
+-\bibliographystyle{unsrtnat}
+-\bibliography{references}  % 把你的参考文献放在 references.bib 里
+-
+-% ============================================================
+-% ---------- 补充材料 ----------
+-\clearpage
+-\appendix
+-\renewcommand{\thetable}{S\arabic{table}}
+-\setcounter{table}{0}
+-\section*{Supporting Information}
+-
+-\noindent Table~\ref{tab:S1} collects the numerical outcome of the cross-checks discussed in the main text.
+-
+-\begin{table}[htbp]
+-  \centering
+-  \footnotesize
+-  \setlength{\tabcolsep}{4.5pt}
+-  \caption{Sensitivity of the QM/MM relative energies (kcal mol$^{-1}$, referred to scan point 0) to the electronic-structure protocol and to the net charge of the MM environment. Production level: wB97X-D3BJ/6-31+G(d,p), 55-atom QM region embedded in 5658 CHARMM36 point charges (net charge $+8.90$ $e$). Variations: the wB97M-V functional (VV10; DefGrid3); def2-TZVP basis sets on both Mg$^{2+}$ ions with all other atoms unchanged; a net-neutralized point-charge environment; and B3LYP-D3BJ/6-31+G(d,p). Values in parentheses are $\Delta$ = variation $-$ production. The highest point of the profile falls on the same scan point (d(O$\gamma$$\cdots$P$_\gamma$) = 1.87 \si{\angstrom}) in all five protocols.}
+-  \begin{tabular}{ccccccc}
+-    \toprule
+-    Point & d(O$\gamma$$\cdots$P$_\gamma$) (\si{\angstrom}) & Production & wB97M-V & Mg $\to$ def2-TZVP & Neutralized & B3LYP-D3BJ \\
+-    \midrule
+-    0  & 5.00 & 0.00  & 0.00 ($+0.00$)  & 0.00 ($+0.00$)  & 0.00 ($+0.00$)  & 0.00 ($+0.00$) \\
+-    13 & 3.23 & 2.85  & 3.07 ($+0.22$)  & 3.01 ($+0.16$)  & 2.89 ($+0.04$)  & 2.27 ($-0.58$) \\
+-    22 & 2.01 & 22.39 & 24.08 ($+1.69$) & 23.68 ($+1.29$) & 18.73 ($-3.67$) & 26.51 ($+4.11$) \\
+-    23 & 1.87 & 26.12 & 28.04 ($+1.92$) & 27.46 ($+1.34$) & 21.85 ($-4.27$) & 30.61 ($+4.49$) \\
+-    24 & 1.74 & 9.13  & 10.74 ($+1.62$) & 10.30 ($+1.17$) & 4.64 ($-4.48$)  & 14.10 ($+4.97$) \\
+-    25 & 1.60 & 6.83  & 8.44 ($+1.61$)  & 7.99 ($+1.15$)  & 2.21 ($-4.62$)  & 12.57 ($+5.74$) \\
+-    \bottomrule
+-  \end{tabular}
+-  \label{tab:S1}
+-\end{table}
+-
+-\noindent In all 26 scan geometries the minimum distance between a QM atom and an environment point charge is 1.44--1.45 \si{\angstrom}, and these closest contacts are zero-charge sites ($q = 0.00$); no contact below 1.2 \si{\angstrom} is present, this nearest-contact check does not by itself exclude other embedding artifacts.
+-
+-\renewcommand{\thefigure}{S\arabic{figure}}
+-\setcounter{figure}{0}
+-
+-\noindent Figures~\ref{fig:S1} and~\ref{fig:S2} report the charge and bond-order evolution along the same scan coordinate used in Figure~\ref{fig:profile}.
+-
+-\begin{figure}[!htbp]
+-  \centering
+-  \includegraphics[width=0.80\textwidth]{figures_final5_20261119/figS1_charge_evolution.pdf}
+-  \caption{Mulliken charges along the P$_\gamma$$\cdots$O$\gamma$ scan. (a) Charge on P$_\gamma$ (orange circles, left axis) and on the transferring H (cyan squares, right axis). (b) Charges on O3$\beta$ (blue), O$\gamma$ (purple) and O1$\gamma$ (green). The dashed line marks pt23 (1.872 \si{\angstrom}), and the shaded band marks the transition region from 1.735 to 1.872 \si{\angstrom}. Numerical trends are described in the Supporting Information text.}
+-  \par\smallskip\noindent{\footnotesize\color{orange!60!black}\textbf{Author-review data status.} Electronic values in this figure use the archived reversed-cap inputs and await corrected-data reconciliation.}\label{fig:S1}
+-\end{figure}
+-
+-\begin{figure}[!htbp]
+-  \centering
+-  \includegraphics[width=0.80\textwidth]{figures_final5_20261119/figS2_mayer_bond_order.pdf}
+-  \caption{Mayer bond orders along the P$_\gamma$$\cdots$O$\gamma$ scan. (a) P$_\gamma$--O3$\beta$ (orange circles) and P$_\gamma$--O$\gamma$ (blue squares); (b) O$\gamma$--H (purple circles) and O1$\gamma$--H (green triangles). The dashed line marks pt23 and the shaded band marks the transition region. Open inverted triangles flag values at or below the 0.10 reporting threshold, not computed bond orders. Curves are drawn only through reported points, without interpolation across censored intervals or the proton-transfer step. Numerical trends are described in the Supporting Information text.}
+-  \par\smallskip\noindent{\footnotesize\color{orange!60!black}\textbf{Author-review data status.} Electronic values in this figure use the archived reversed-cap inputs and await corrected-data reconciliation.}\label{fig:S2}
+-\end{figure}
+-
+-\noindent\begin{minipage}{\textwidth}
+-\emph{Charge analysis.} In Figure~\ref{fig:S1}, the net charge on O3$\beta$ increases by $+0.26$ $e$ (becomes less negative) as the P$_\gamma$--O3$\beta$ bond is cleaved, O$\gamma$ is 0.17 $e$ more negative at the endpoint, and O1$\gamma$ stays essentially constant. All charges use the same 55-atom QM region and MM point-charge environment as Figure~\ref{fig:profile}.
+-\end{minipage}
+-
+-\noindent\emph{Bond-order analysis.} In Figure~\ref{fig:S2}, P$_\gamma$--O3$\beta$ falls from 0.566 to 0.120 as the bond is cleaved, whereas P$_\gamma$--O$\gamma$ stays at or below 0.10 down to 3.10 \si{\angstrom}, reaches 0.109 at 2.96 \si{\angstrom} and rises to 0.657 at 1.735 \si{\angstrom}. At pt23 the two P--O orders are nearly equal (0.196 versus 0.201), in the archived electronic calculation, without independently identifying the preferred reaction mechanism. O$\gamma$--H decreases from 0.822 to 0.635 at 3.23 \si{\angstrom} and recovers to 0.714 at pt23; beyond pt23 this pair is absent from the thresholded Mayer printout as the proton is located on O1$\gamma$, whose order rises to 0.700--0.711. All 26 scan points use the same 55-atom QM region and MM point-charge environment as Figure~\ref{fig:profile}.
+-
+-
+-
+-
+-\clearpage
+-\section*{Author-Facing Revision Record}
+-\begin{enumerate}
+-\item Restored the complete original paper framework with Figures 1--6, Figures S1--S2 and both original tables. No original figure has been removed from this full revision.
+-\item Preserved the original title, author list, overall section structure and figure numbering. The earlier three-figure structural-only draft is archived as a superseded working version.
+-\item Rewrote the abstract and conclusions to distinguish directly measured geometry from a candidate mechanistic interpretation.
+-\item Retained the original electronic graphics and numerical tables with visible author-review status notes. Their values await correction of the documented boundary-cap error.
+-\item Extended Figure 4 using the existing coordinates. Both Mg distances and both the attack and proton-contact angles are now shown. No new experiment or quantum-chemical job was run.
+-\item Corrected the pt25 P$_\gamma$--O3$\beta$ rounding to 2.80 \si{\angstrom}, the initial H--O1$\gamma$ rounding to 2.95 \si{\angstrom}, and the pt22 B3LYP relative-energy difference in Table S1 to +4.11 kcal mol$^{-1}$.
+-\item Removed the sustained near-linear hydrogen-bond interpretation at pt23 and reported its 87.7-degree angle.
+-\item Distinguished catalytic-loop Asp181 from DFG Asp200, and stated the limits of fixed-charge Asp181 and the water-depleted magnesium site.
+-\item Replaced claims of unique concerted/associative catalysis, causal metal-selected proton acceptance and native general-base independence with evidence-bounded statements.
+-\item Added the direct Reilley et al. precedent and recent kinase/Tau references. Corrected the prior-work interpretation without claiming an unverified first study.
+-\item Distinguished protocol sensitivity from statistical uncertainty, and absent Mayer printout entries from zero or undefined bond orders.
+-\item Kept additional experiments and expanded simulations paused. Remaining author information includes correspondence email, funding, MD provenance and data-deposition details.
+-\end{enumerate}
++\section*{Supporting information}
++\setcounter{figure}{0}\renewcommand{\thefigure}{S\arabic{figure}}
++\pic{S1}{.9}{Mulliken charges from corrected single points. PG, H, O3B, OG and O1G denote \pg, the tracked hydrogen, \ob, \og{} and \oo. The three panels have separate vertical scales.}
++\pic{S2}{.9}{Mayer indices for the two P--O pairs (a) and two O--H pairs (b). Gaps indicate values absent from the printed list above 0.10. No zeros were imputed.}
+ \end{document}
